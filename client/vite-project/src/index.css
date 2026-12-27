@@ -1,0 +1,97 @@
+
+@import "tailwindcss";
+
+/* ==============================
+   NØRTH DESIGN SYSTEM
+================================ */
+
+:root {
+  --color-ivory: #F3EDE3;
+  --color-olive: #66734A;
+  --color-charcoal: #292B25;
+  --color-sand: #E4D9C8;
+
+  --color-white: #FFFFFF;
+  --color-muted: #77776F;
+  --color-border: #DED7CB;
+  --color-danger: #C44D4D;
+  --color-success: #54805B;
+
+  font-family: Inter, Arial, sans-serif;
+  color: var(--color-charcoal);
+  background: var(--color-ivory);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==============================
+   GLOBAL RESET
+================================ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-ivory);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* ==============================
+   REUSABLE UTILITIES
+================================ */
+
+@layer components {
+  .container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 32px;
+  }
+
+  .section-spacing {
+    padding-block: 64px;
+  }
+}
+
+/* ==============================
+   SELECTION
+================================ */
+
+::selection {
+  background: var(--color-olive);
+  color: var(--color-white);
+}
