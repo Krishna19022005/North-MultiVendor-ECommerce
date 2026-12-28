@@ -1,33 +1,44 @@
-# NØRTH — Multi-Vendor E-Commerce Marketplace
+# NØRTH — Multi-Vendor E-Commerce Platform
 
-NØRTH is a full-stack multi-vendor e-commerce marketplace built using the MERN stack. It allows customers to discover and purchase products from multiple sellers, sellers to manage their stores and orders, and administrators to manage the overall marketplace.
+A full-stack multi-vendor e-commerce platform where customers can discover and purchase products from multiple independent sellers. Sellers can manage their stores, products, orders, and payouts, while administrators manage the overall marketplace.
 
-## Features
+## 🌐 Live Demo
 
-### Customer
-- User registration and authentication
+**Website:** https://north-multi-vendor-e-commerce.vercel.app/
+
+**GitHub Repository:** https://github.com/Krishna19022005/North-MultiVendor-ECommerce
+
+## ✨ Features
+
+### Customer Features
+- User registration and login
 - Browse products, categories, and stores
 - Search and filter products
-- Product details and reviews
-- Shopping cart and wishlist
+- View detailed product information
+- Shopping cart management
+- Wishlist management
 - Address management
-- Order placement and order tracking
+- Secure checkout
 - Cash on Delivery and Razorpay payment integration
-- Notifications
+- Order history and order tracking
+- Order cancellation
+- Product reviews and ratings
 - Customer profile management
+- Notifications
+- Account preferences
 
-### Seller
-- Seller application and approval workflow
+### Seller Features
+- Seller registration and application
 - Seller dashboard
 - Store management
-- Product creation and management
+- Product creation, editing, and deletion
 - Product image uploads
-- Inventory management
 - Order management
+- Order details and status updates
+- Inventory management
 - Payout management
-- Sales overview
 
-### Administrator
+### Admin Features
 - Admin dashboard
 - User management
 - Seller application management
@@ -37,18 +48,18 @@ NØRTH is a full-stack multi-vendor e-commerce marketplace built using the MERN 
 - Order management
 - Inventory management
 - Payout management
-- Review management
+- Reviews and ratings management
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 ### Frontend
 - React
-- JavaScript
 - Vite
+- JavaScript
 - Tailwind CSS v4
+- React Router DOM
 - Redux Toolkit
 - React Redux
-- React Router DOM
 - Axios
 - React Hook Form
 - Recharts
@@ -59,29 +70,34 @@ NØRTH is a full-stack multi-vendor e-commerce marketplace built using the MERN 
 - Express.js
 - MongoDB
 - Mongoose
-- JWT Authentication
+- JSON Web Tokens (JWT)
 - Cookie Parser
 - Cloudinary
 - Razorpay
 
-## Project Structure
+### Deployment
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
+
+## 📁 Project Structure
 
 ```text
-NORTH/
+North-MultiVendor-ECommerce/
 │
 ├── client/
 │   ├── public/
-│   └── src/
-│       ├── app/
-│       ├── assets/
-│       ├── components/
-│       ├── features/
-│       ├── layouts/
-│       ├── pages/
-│       ├── routes/
-│       ├── services/
-│       ├── App.jsx
-│       └── main.jsx
+│   ├── src/
+│   │   ├── app/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── features/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── ...
+│   ├── package.json
+│   └── vite.config.js
 │
 ├── server/
 │   ├── config/
@@ -90,13 +106,14 @@ NORTH/
 │   ├── models/
 │   ├── routes/
 │   ├── utils/
+│   ├── package.json
 │   └── server.js
 │
 ├── .gitignore
 └── README.md
 ```
 
-## Getting Started
+## ⚙️ Getting Started
 
 ### Prerequisites
 
@@ -104,24 +121,23 @@ Make sure you have installed:
 
 - Node.js
 - npm
-- MongoDB or MongoDB Atlas
+- MongoDB database
 - Git
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd NORTH
+git clone https://github.com/Krishna19022005/North-MultiVendor-ECommerce.git
+
+cd North-MultiVendor-ECommerce
 ```
 
-### 2. Install Backend Dependencies
+### 2. Set Up the Backend
 
 ```bash
 cd server
 npm install
 ```
-
-### 3. Configure Backend Environment Variables
 
 Create a `.env` file inside the `server` directory.
 
@@ -134,9 +150,9 @@ MONGO_URI=your_mongodb_connection_string
 CLIENT_URL=http://localhost:5173
 
 JWT_SECRET=your_jwt_secret
-JWT_EXPIRE=7d
+JWT_EXPIRE=your_jwt_expiration
 
-CLOUDINARY_CLOUD_NAME=your_cloudinary_name
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
@@ -147,9 +163,7 @@ RAZORPAY_WEBHOOK_SECRET=your_razorpay_webhook_secret
 SHIPPING_FEE=80
 ```
 
-Replace the placeholder values with your actual credentials. Keep your `.env` file private.
-
-### 4. Start the Backend
+Start the backend:
 
 ```bash
 npm run dev
@@ -161,7 +175,7 @@ The backend will run at:
 http://localhost:4000
 ```
 
-### 5. Install Frontend Dependencies
+### 3. Set Up the Frontend
 
 Open another terminal:
 
@@ -170,15 +184,13 @@ cd client
 npm install
 ```
 
-### 6. Configure Frontend Environment Variables
-
 Create a `.env` file inside the `client` directory.
 
 ```env
 VITE_API_URL=http://localhost:4000/api
 ```
 
-### 7. Start the Frontend
+Start the frontend:
 
 ```bash
 npm run dev
@@ -190,80 +202,60 @@ The frontend will run at:
 http://localhost:5173
 ```
 
-## Authentication & Authorization
+## 🔐 Authentication & Authorization
 
-NØRTH uses role-based access control.
+The application uses JWT-based authentication and role-based authorization.
 
-Supported roles:
+Different access levels are provided for:
 
-- `customer`
-- `seller`
-- `superadmin`
+- Customers
+- Sellers
+- Superadmins
 
-Protected routes and backend authorization middleware control access to customer, seller, and administrator functionality.
+Protected routes and backend authorization middleware restrict access to role-specific functionality.
 
-Authentication uses JWT-based HTTP-only cookies.
-
-## Payment Integration
+## 💳 Payment Integration
 
 NØRTH supports:
 
 - Cash on Delivery (COD)
 - Razorpay online payments
-- Payment signature verification
-- Payment webhook handling
-- Refund management
+- Payment verification
+- Razorpay webhook integration
 
-Use Razorpay test credentials while developing and testing payments.
+## ☁️ Deployment
 
-## Design System
+The application is deployed using:
 
-The interface follows a clean and minimal design approach.
-
-| Color | Hex |
+| Component | Platform |
 |---|---|
-| Warm Ivory | `#F3EDE3` |
-| Olive Green | `#66734A` |
-| Charcoal | `#292B25` |
-| Sand Beige | `#E4D9C8` |
-| White | `#FFFFFF` |
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| Image Storage | Cloudinary |
+| Payment Gateway | Razorpay |
 
-## Development
+For production deployment, configure the frontend API URL and backend CORS origin using the deployed application URLs.
 
-Run the frontend and backend in separate terminals.
+## 🔒 Environment Variables
 
-```bash
-# Backend
-cd server
-npm run dev
-```
+Never commit `.env` files, database credentials, API secrets, or payment gateway credentials to GitHub.
 
-```bash
-# Frontend
-cd client
-npm run dev
-```
+Use `.env.example` files containing placeholder values when sharing configuration requirements.
 
-## Security
+## 🚀 Future Improvements
 
-- Environment variables are excluded from Git.
-- Authentication uses HTTP-only cookies.
-- Backend routes enforce role-based authorization.
-- Payment verification is performed on the backend.
-- Never expose private API credentials in frontend code.
+- Advanced marketplace analytics
+- More detailed seller performance reports
+- Enhanced customer experience
+- Additional marketplace management tools
 
-## Future Improvements
+## 👨‍💻 Author
 
-- End-to-end automated testing
-- Production deployment
-- Performance optimization
-- Enhanced analytics
-- Additional marketplace features
+**NØRTH — Multi-Vendor E-Commerce Platform**
 
-## License
-
-This project is currently developed as a learning and portfolio project. All rights reserved unless a license is added to this repository.
+Developed as a full-stack marketplace project using the MERN stack.
 
 ---
 
-**NØRTH — A marketplace built for modern commerce.**
+⭐ If you find this project interesting, consider giving the repository a star!
