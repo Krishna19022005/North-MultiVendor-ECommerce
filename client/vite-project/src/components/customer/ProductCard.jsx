@@ -15,9 +15,8 @@ function ProductCard({ product }) {
 
   const productId = String(product._id || product.id);
 
-  // Extract the first image URL from the backend images array.
-  const imageUrl =
-    product.images?.find((image) => image?.url)?.url || "";
+  const imageUrl = product.images?.[0]?.url || "";
+  const imageAlt = product.images?.[0]?.alt || product.name;
 
   const categoryName =
     typeof product.category === "object"

@@ -1,85 +1,98 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SlidersHorizontal, Search, X } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
 
 import ProductGrid from "../../components/customer/ProductGrid";
 import ShopFilters from "../../components/customer/ShopFilters";
 
-import headphones from "../../assets/images/wireless-headphones.png";
-import backpack from "../../assets/images/canvas-backpack.png";
-import lamp from "../../assets/images/mushroom-lamp.png";
-import overshirt from "../../assets/images/olive-shirt.png";
-
-const products = [
-  {
-    id: 1,
-    name: "Minimal Wireless Headphones",
-    category: "Electronics",
-    price: 2499,
-    originalPrice: 2999,
-    image: headphones,
-  },
-  {
-    id: 2,
-    name: "Everyday Canvas Backpack",
-    category: "Accessories",
-    price: 1899,
-    image: backpack,
-  },
-  {
-    id: 3,
-    name: "Minimal Ceramic Table Lamp",
-    category: "Home & Living",
-    price: 1599,
-    originalPrice: 1999,
-    image: lamp,
-  },
-  {
-    id: 4,
-    name: "Premium Cotton Overshirt",
-    category: "Fashion",
-    price: 2199,
-    image: overshirt,
-  },
-];
+import { fetchProducts } from "../../features/products/productSlice";
+import { getCategories } from "../../features/categories/categoryApi";
 
 function ShopPage() {
-  const [sortBy, setSortBy] = useState("featured");
+  const dispatch = useDispatch();
+
+  const {
+    products,
+    total,
+    isLoading,
+    error,
+  } = useSelector((state) => state.products);
+
+  const [categories, setCategories] = useState([]);
+  const [categoriesLoading, setCategoriesLoading] = useState(true);
+  const [categoryError, setCategoryError] = useState("");
+
+  const [sortBy, setSortBy] = useState("newest");
   const [showFilters, setShowFilters] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [maxPrice, setMaxPrice] = useState(5000);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Filter products
-  const filteredProducts = products.filter((product) => {
-    const matchesCategory =
-      selectedCategory === "All" ||
-      product.category === selectedCategory;
+  // Fetch categories from the backend.
+  useEffect(() => {
+    let isMounted = true;
 
-    const matchesPrice = product.price <= maxPrice;
+    const loadCategories = async () => {
+      try {
+        setCategoriesLoading(true);
+        setCategoryError("");
 
-    const query = searchQuery.trim().toLowerCase();
+        const response = await getCategories();
 
-    const matchesSearch =
-      product.name.toLowerCase().includes(query) ||
-      product.category.toLowerCase().includes(query);
+        if (isMounted) {
+          setCategories(response.categories || []);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setCategoryError(
+            err.response?.data?.message ||
+              "Unable to load categories."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setCategoriesLoading(false);
+        }
+      }
+    };
 
-    return matchesCategory && matchesPrice && matchesSearch;
-  });
+    loadCategories();
 
-  // Sort products
-  const sortedProducts = [...filteredProducts].sort((a, b) => {
-    if (sortBy === "low-high") return a.price - b.price;
-    if (sortBy === "high-low") return b.price - a.price;
-    return 0;
-  });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
-  // Reset filters
+  // Fetch products using real backend filters.
+  useEffect(() => {
+    const params = {
+      maxPrice,
+      sort: sortBy,
+    };
+
+    if (selectedCategory) {
+      params.category = selectedCategory;
+    }
+
+    if (searchQuery.trim()) {
+      params.search = searchQuery.trim();
+    }
+
+    dispatch(fetchProducts(params));
+  }, [
+    dispatch,
+    selectedCategory,
+    maxPrice,
+    searchQuery,
+    sortBy,
+  ]);
+
   const resetFilters = () => {
-    setSelectedCategory("All");
+    setSelectedCategory("");
     setMaxPrice(5000);
     setSearchQuery("");
-    setSortBy("featured");
+    setSortBy("newest");
   };
 
   return (
@@ -109,7 +122,7 @@ function ShopPage() {
           <input
             type="search"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Search products or categories..."
             className="w-full bg-transparent text-sm text-[#292B25] outline-none placeholder:text-[#999990]"
           />
@@ -130,13 +143,15 @@ function ShopPage() {
         <div className="flex flex-col justify-between gap-4 border-y border-[#DED7CB] py-5 sm:flex-row sm:items-center">
 
           <p className="text-sm text-[#77776F]">
-            Showing {sortedProducts.length} of {products.length} products
+            {isLoading
+              ? "Loading products..."
+              : `Showing ${products.length} of ${total} products`}
           </p>
 
           <div className="flex items-center gap-4">
-
             <button
-              onClick={() => setShowFilters(!showFilters)}
+              type="button"
+              onClick={() => setShowFilters((current) => !current)}
               className="inline-flex items-center gap-2 border border-[#DED7CB] px-4 py-2.5 text-sm text-[#292B25] transition hover:bg-[#E4D9C8] lg:hidden"
             >
               <SlidersHorizontal size={16} />
@@ -145,14 +160,18 @@ function ShopPage() {
 
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
+              onChange={(event) => setSortBy(event.target.value)}
               className="border border-[#DED7CB] bg-white px-4 py-2.5 text-sm text-[#292B25] outline-none"
             >
-              <option value="featured">Sort: Featured</option>
-              <option value="low-high">Price: Low to High</option>
-              <option value="high-low">Price: High to Low</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Sort: Oldest</option>
+              <option value="priceLowToHigh">
+                Price: Low to High
+              </option>
+              <option value="priceHighToLow">
+                Price: High to Low
+              </option>
             </select>
-
           </div>
         </div>
 
@@ -162,6 +181,9 @@ function ShopPage() {
           {/* Sidebar */}
           <div className={`${showFilters ? "block" : "hidden"} lg:block`}>
             <ShopFilters
+              categories={categories}
+              categoriesLoading={categoriesLoading}
+              categoryError={categoryError}
               selectedCategory={selectedCategory}
               setSelectedCategory={setSelectedCategory}
               maxPrice={maxPrice}
@@ -169,6 +191,7 @@ function ShopPage() {
             />
 
             <button
+              type="button"
               onClick={resetFilters}
               className="mt-4 text-sm font-medium text-[#66734A] underline underline-offset-4 hover:text-[#292B25]"
             >
@@ -178,9 +201,40 @@ function ShopPage() {
 
           {/* Product Grid */}
           <div className="min-w-0 flex-1">
-            <ProductGrid products={sortedProducts} />
-          </div>
+            {error ? (
+              <div className="py-20 text-center">
+                <h3 className="text-xl font-semibold text-[#292B25]">
+                  Unable to load products
+                </h3>
+                <p className="mt-2 text-sm text-red-600">
+                  {error}
+                </p>
 
+                <button
+                  type="button"
+                  onClick={() => dispatch(fetchProducts({
+                    maxPrice,
+                    sort: sortBy,
+                    ...(selectedCategory && {
+                      category: selectedCategory,
+                    }),
+                    ...(searchQuery.trim() && {
+                      search: searchQuery.trim(),
+                    }),
+                  }))}
+                  className="mt-5 bg-[#66734A] px-5 py-3 text-sm text-white hover:bg-[#53613B]"
+                >
+                  Try Again
+                </button>
+              </div>
+            ) : isLoading ? (
+              <div className="flex min-h-64 items-center justify-center">
+                <div className="size-9 animate-spin rounded-full border-4 border-[#DED7CB] border-t-[#66734A]" />
+              </div>
+            ) : (
+              <ProductGrid products={products} />
+            )}
+          </div>
         </div>
       </div>
     </main>

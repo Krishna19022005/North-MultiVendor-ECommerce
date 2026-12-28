@@ -1,18 +1,17 @@
 
-const categories = [
-  "All",
-  "Electronics",
-  "Fashion",
-  "Home & Living",
-  "Accessories",
-];
-
 function ShopFilters({
+  categories = [],
+  categoriesLoading,
+  categoryError,
   selectedCategory,
   setSelectedCategory,
   maxPrice,
   setMaxPrice,
 }) {
+  const parentCategories = categories.filter(
+    (category) => !category.parentCategory
+  );
+
   return (
     <aside className="w-full space-y-8 border border-[#DED7CB] bg-white p-6 lg:w-64 lg:shrink-0">
 
@@ -23,21 +22,48 @@ function ShopFilters({
         </h3>
 
         <div className="space-y-4">
-          {categories.map((category) => (
-            <label
-              key={category}
-              className="flex cursor-pointer items-center gap-3 text-sm text-[#77776F]"
-            >
-              <input
-                type="radio"
-                name="category"
-                checked={selectedCategory === category}
-                onChange={() => setSelectedCategory(category)}
-                className="accent-[#66734A]"
-              />
-              {category}
-            </label>
-          ))}
+          <label className="flex cursor-pointer items-center gap-3 text-sm text-[#77776F]">
+            <input
+              type="radio"
+              name="category"
+              checked={!selectedCategory}
+              onChange={() => setSelectedCategory("")}
+              className="accent-[#66734A]"
+            />
+            All
+          </label>
+
+          {categoriesLoading ? (
+            <p className="text-sm text-[#77776F]">
+              Loading categories...
+            </p>
+          ) : categoryError ? (
+            <p className="text-sm text-red-600">
+              {categoryError}
+            </p>
+          ) : parentCategories.length === 0 ? (
+            <p className="text-sm text-[#77776F]">
+              No categories available.
+            </p>
+          ) : (
+            parentCategories.map((category) => (
+              <label
+                key={category._id}
+                className="flex cursor-pointer items-center gap-3 text-sm text-[#77776F]"
+              >
+                <input
+                  type="radio"
+                  name="category"
+                  checked={selectedCategory === category._id}
+                  onChange={() =>
+                    setSelectedCategory(category._id)
+                  }
+                  className="accent-[#66734A]"
+                />
+                {category.name}
+              </label>
+            ))
+          )}
         </div>
       </div>
 
@@ -53,7 +79,9 @@ function ShopFilters({
           max="5000"
           step="100"
           value={maxPrice}
-          onChange={(e) => setMaxPrice(Number(e.target.value))}
+          onChange={(event) =>
+            setMaxPrice(Number(event.target.value))
+          }
           className="w-full accent-[#66734A]"
         />
 
