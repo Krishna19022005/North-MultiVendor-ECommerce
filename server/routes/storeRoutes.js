@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 
@@ -14,12 +15,7 @@ const {
   authorizeRoles
 } = require("../middleware/authMiddleware");
 
-// Public routes
-router.get("/public", getPublicStores);
-router.get("/:slug/products", getPublicStoreProducts);
-router.get("/:slug", getPublicStoreBySlug);
-
-// Seller routes
+// Seller routes — MUST come before /:slug
 router.get(
   "/my-store",
   protect,
@@ -32,6 +28,19 @@ router.patch(
   protect,
   authorizeRoles("seller"),
   updateMyStore
+);
+
+// Public routes
+router.get("/public", getPublicStores);
+
+router.get(
+  "/:slug/products",
+  getPublicStoreProducts
+);
+
+router.get(
+  "/:slug",
+  getPublicStoreBySlug
 );
 
 module.exports = router;
