@@ -294,7 +294,8 @@ const updateProduct = async (req, res) => {
       images,
       stock,
       specifications,
-      status
+      status,
+      isFeatured
     } = req.body;
 
     if (
