@@ -5,7 +5,7 @@ const endpoints = {
   adminSellers: "/admin/sellers",
   store: "/store",
   products: "/products",
-  publicProducts: "/public/products",
+  publicProducts: "/products",
   categories: "/categories",
   cart: "/cart",
   wishlist: "/wishlist",
