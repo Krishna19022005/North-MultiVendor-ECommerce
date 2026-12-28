@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -7,7 +6,12 @@ const {
   getMyProducts,
   getSingleProduct,
   updateProduct,
-  deleteProduct
+  deleteProduct,
+  getAllProducts,
+  getSinglePublicProduct,
+  getProductsByCategory,
+  getFeaturedProducts,
+  getRelatedProducts
 } = require("../controllers/productController");
 
 const {
@@ -15,39 +19,20 @@ const {
   authorizeRoles
 } = require("../middleware/authMiddleware");
 
-router.post(
-  "/",
-  protect,
-  authorizeRoles("seller"),
-  createProduct
-);
+// Specific public routes first
+router.get("/featured", getFeaturedProducts);
+router.get("/category/:categoryId", getProductsByCategory);
+router.get("/:productId/related", getRelatedProducts);
+router.get("/", getAllProducts);
 
-router.get(
-  "/my-products",
-  protect,
-  authorizeRoles("seller"),
-  getMyProducts
-);
+// Seller routes
+router.post("/", protect, authorizeRoles("seller"), createProduct);
+router.get("/my-products", protect, authorizeRoles("seller"), getMyProducts);
+router.get("/seller/:productId", protect, authorizeRoles("seller"), getSingleProduct);
+router.patch("/:productId", protect, authorizeRoles("seller"), updateProduct);
+router.delete("/:productId", protect, authorizeRoles("seller"), deleteProduct);
 
-router.get(
-  "/:productId",
-  protect,
-  authorizeRoles("seller"),
-  getSingleProduct
-);
-
-router.patch(
-  "/:productId",
-  protect,
-  authorizeRoles("seller"),
-  updateProduct
-);
-
-router.delete(
-  "/:productId",
-  protect,
-  authorizeRoles("seller"),
-  deleteProduct
-);
+// Public single-product route LAST
+router.get("/:productId", getSinglePublicProduct);
 
 module.exports = router;
