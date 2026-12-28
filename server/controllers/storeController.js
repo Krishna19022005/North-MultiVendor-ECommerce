@@ -1,6 +1,12 @@
 const Store = require("../models/Store");
 const Product = require("../models/Product");
+
 const getMyStore = async (req, res) => {
+  console.log("Authenticated user ID:", req.user._id);
+  console.log("Authenticated user email:", req.user.email);
+
+  const allStores = await Store.find().select("seller name");
+  console.log("All stores:", allStores);
   try {
     const store = await Store.findOne({
       seller: req.user._id
