@@ -1,21 +1,32 @@
 const Store = require("../models/Store");
 const Product = require("../models/Product");
 
-const getMyStore = async (req, res) => {
-  console.log("Authenticated user ID:", req.user._id);
-  console.log("Authenticated user email:", req.user.email);
 
-  const allStores = await Store.find().select("seller name");
-  console.log("All stores:", allStores);
+const getMyStore = async (req, res) => {
   try {
+    const userId = req.user._id;
+
+    console.log("AUTHENTICATED USER:", userId.toString());
+
     const store = await Store.findOne({
-      seller: req.user._id
+      seller: userId
     });
 
+    console.log("MATCHED STORE:", store);
+
     if (!store) {
+      const allStores = await Store.find().select("seller name");
+
       return res.status(404).json({
         success: false,
-        message: "Store not found"
+        message: "Store not found",
+        debug: {
+          authenticatedUserId: userId.toString(),
+          availableStores: allStores.map((item) => ({
+            name: item.name,
+            sellerId: item.seller.toString()
+          }))
+        }
       });
     }
 
@@ -23,14 +34,16 @@ const getMyStore = async (req, res) => {
       success: true,
       store
     });
-
   } catch (error) {
+    console.error("GET MY STORE ERROR:", error);
+
     return res.status(500).json({
       success: false,
       message: "Failed to fetch store details"
     });
   }
 };
+
 
 const getPublicStores = async (req, res) => {
   try {
