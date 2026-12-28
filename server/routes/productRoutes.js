@@ -7,27 +7,14 @@ const {
   getMyProducts,
   getSingleProduct,
   updateProduct,
-  deleteProduct,
-  getAllProducts,
-  getSinglePublicProduct,
-  getProductsByCategory,
-  getFeaturedProducts,
-  getRelatedProducts,
+  deleteProduct
 } = require("../controllers/productController");
 
 const {
   protect,
-  authorizeRoles,
+  authorizeRoles
 } = require("../middleware/authMiddleware");
 
-// Public product routes
-router.get("/featured", getFeaturedProducts);
-router.get("/category/:categoryId", getProductsByCategory);
-router.get("/:productId/related", getRelatedProducts);
-router.get("/", getAllProducts);
-router.get("/:productId", getSinglePublicProduct);
-
-// Seller product routes
 router.post(
   "/",
   protect,
@@ -43,7 +30,7 @@ router.get(
 );
 
 router.get(
-  "/seller/:productId",
+  "/:productId",
   protect,
   authorizeRoles("seller"),
   getSingleProduct
