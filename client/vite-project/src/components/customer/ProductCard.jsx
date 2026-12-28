@@ -111,7 +111,9 @@ function ProductCard({ product }) {
       <div className="pt-4">
 
         <p className="text-xs text-[#77776F]">
-          {product.category}
+          {typeof product.category === "object"
+            ? product.category?.name || "Product"
+            : product.category || "Product"}
         </p>
 
         <Link to={`/products/${product._id || product.id}`}>
