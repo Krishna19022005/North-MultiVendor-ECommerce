@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 
@@ -6,19 +7,34 @@ const {
   getMyProducts,
   getSingleProduct,
   updateProduct,
-  deleteProduct
+  deleteProduct,
+  getAllProducts,
+  getSinglePublicProduct,
+  getProductsByCategory,
+  getFeaturedProducts,
+  getRelatedProducts,
 } = require("../controllers/productController");
 
-const{
-    protect,authorizeRoles
-}=require("../middleware/authMiddleware");
+const {
+  protect,
+  authorizeRoles,
+} = require("../middleware/authMiddleware");
 
+// Public product routes
+router.get("/featured", getFeaturedProducts);
+router.get("/category/:categoryId", getProductsByCategory);
+router.get("/:productId/related", getRelatedProducts);
+router.get("/", getAllProducts);
+router.get("/:productId", getSinglePublicProduct);
+
+// Seller product routes
 router.post(
-    "/",
-    protect,
-    authorizeRoles("seller"),
-    createProduct
+  "/",
+  protect,
+  authorizeRoles("seller"),
+  createProduct
 );
+
 router.get(
   "/my-products",
   protect,
@@ -27,7 +43,7 @@ router.get(
 );
 
 router.get(
-  "/:productId",
+  "/seller/:productId",
   protect,
   authorizeRoles("seller"),
   getSingleProduct
@@ -46,6 +62,5 @@ router.delete(
   authorizeRoles("seller"),
   deleteProduct
 );
-
 
 module.exports = router;
