@@ -9,9 +9,13 @@ const {
   getRelatedProducts
 } = require("../controllers/productController");
 
+// Specific routes first
+router.get("/featured", getFeaturedProducts);
+router.get("/category/:categoryId", getProductsByCategory);
+router.get("/:productId/related", getRelatedProducts);
+
+// General routes last
 router.get("/", getAllProducts);
 router.get("/:productId", getSinglePublicProduct);
-router.get("/category/:categoryId", getProductsByCategory);
-router.get("/featured", getFeaturedProducts);
-router.get("/:productId/related", getRelatedProducts);
+
 module.exports = router;
