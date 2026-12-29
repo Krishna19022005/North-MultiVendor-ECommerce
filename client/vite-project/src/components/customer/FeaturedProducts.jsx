@@ -10,6 +10,8 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
+import ProductGrid from "../customer/ProductGrid";
+
 import { fetchFeaturedProducts } from "../../features/products/productSlice";
 import { addToCart } from "../../features/cart/cartSlice";
 import { toggleWishlist } from "../../features/wishlist/wishlistSlice";
@@ -173,110 +175,7 @@ function FeaturedProducts() {
 
         {/* Products */}
         {!isFeaturedLoading && featuredProducts.length > 0 && (
-          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredProducts.map((product) => {
-              const productId = String(product._id || product.id);
-              const imageUrl = product.images?.[0]?.url || "";
-              const imageAlt =
-                product.images?.[0]?.alt || product.name;
-
-              const categoryName =
-                typeof product.category === "object"
-                  ? product.category?.name || ""
-                  : product.category || "";
-
-              const wishlisted = isWishlisted(productId);
-              const isAdding = addingProductId === productId;
-
-              return (
-                <div key={productId} className="group">
-                  <div className="relative aspect-[3/4] overflow-hidden bg-[#F3EDE3]">
-
-                    {/* Product Image */}
-                    <Link
-                      to={`/product/${productId}`}
-                      aria-label={`View ${product.name}`}
-                    >
-                      {imageUrl ? (
-                        <img
-                          src={imageUrl}
-                          alt={imageAlt}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center text-sm text-[#77776F]">
-                          No image available
-                        </div>
-                      )}
-                    </Link>
-
-                    {/* Wishlist */}
-                    <button
-                      type="button"
-                      onClick={() => handleWishlist(product)}
-                      aria-label={
-                        wishlisted
-                          ? `Remove ${product.name} from wishlist`
-                          : `Add ${product.name} to wishlist`
-                      }
-                      aria-pressed={wishlisted}
-                      className={`absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white shadow-sm transition hover:bg-[#66734A] hover:text-white ${
-                        wishlisted
-                          ? "text-red-500"
-                          : "text-[#292B25]"
-                      }`}
-                    >
-                      <Heart
-                        size={18}
-                        fill={wishlisted ? "currentColor" : "none"}
-                      />
-                    </button>
-
-                    {/* Quick Add */}
-                    <button
-                      type="button"
-                      onClick={() => handleQuickAdd(product)}
-                      disabled={isAdding || isUpdating}
-                      className="absolute bottom-4 left-4 right-4 flex items-center justify-center gap-2 bg-white py-3 text-sm font-medium text-[#292B25] opacity-0 transition duration-300 hover:bg-[#66734A] hover:text-white disabled:cursor-not-allowed disabled:opacity-70 group-hover:opacity-100 focus:opacity-100"
-                    >
-                      {isAdding ? (
-                        <>
-                          <LoaderCircle
-                            size={16}
-                            className="animate-spin"
-                          />
-                          Adding...
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingBag size={16} />
-                          Quick Add
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Product Details */}
-                  <div className="pt-4">
-                    <p className="text-xs text-[#77776F]">
-                      {categoryName}
-                    </p>
-
-                    <Link to={`/product/${productId}`}>
-                      <h3 className="mt-2 text-sm font-medium text-[#292B25] transition hover:text-[#66734A]">
-                        {product.name}
-                      </h3>
-                    </Link>
-
-                    <p className="mt-2 text-sm font-semibold text-[#292B25]">
-                      ₹{Number(product.price || 0).toLocaleString("en-IN")}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <ProductGrid products={featuredProducts} />
         )}
 
         {/* Empty State */}
