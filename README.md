@@ -5,6 +5,7 @@ A full-stack multi-vendor e-commerce platform where customers can discover and p
 ## 🌐 Live Demo
 
 **Website:** https://north-multi-vendor-e-commerce.vercel.app/
+**Demo Login Id** dora12@gmail.com, **Password** Dora@1902
 
 **GitHub Repository:** https://github.com/Krishna19022005/North-MultiVendor-ECommerce
 
